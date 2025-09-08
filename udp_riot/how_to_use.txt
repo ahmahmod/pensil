@@ -1,0 +1,26 @@
+OTA Firmware Update, transmit the whole firmware through the network
+FITLAB nodes: Lille m3-100-101-102 (BR: m3-100).
+*************************************************
+CLIENT:
+
+1. Build the initial image:
+	BOARD=iotlab-m3 USE_ETHOS=0 FEATURES_REQUIRED+=riotboot UDP_RELIABLE=0 DEFAULT_CHANNEL=15 make
+
+2. Flash the file from /bin/iotlab-m3/riotboot_files/slot0-extended.bin in the device.
+	iotlab-node --flash bin/iotlab-m3/riotboot_files/slot0-extended.bin -e lille,m3,100
+	
+*************************************************
+COAP SERVER:
+1. Publish the new update to the CoAP SERVER directory femto_suit/coaproot
+	BOARD=iotlab-m3   SUIT_COAP_SERVER=[2a07:2e40:fffe:3::d8] UDP_RELIABLE=1 make -C udp_gnrc suit/publish
+
+2. Run the CoAP SERVER:
+	aiocoap-fileserver /coaproot -vvvv
+
+3. Notify the node of the new available update:
+	SUIT_COAP_SERVER=[2a07:2e40:fffe:3::d8] SUIT_CLIENT=[2001:660:4403:480:5820:f6f8:6ab6:dce4] BOARD=iotlab-m3 make -C udp_gnrc suit/notify
+
+***************************************************
+
+
+
