@@ -36,7 +36,7 @@ cp send/send.bin ../update_bin_files
 cp rec/rec.bin ../update_bin_files
 ```
 
-Then, build their Updare Package (SUIT MANIFEST) using:
+Then, build their Update Package (SUIT MANIFEST) using:
 ```bash
 ./create.sh
 ```
